@@ -9,7 +9,13 @@ Coullard (2003). DTIC ADA526806. \href{https://archive.org/download/DTIC_ADA5268
 M. G. Dobbins. A point in a $nd$-polytope is the barycenter of $n$ points in its $d$-faces. \emph{Inventiones Mathematicae} 199 (2015). \url{https://arxiv.org/abs/1312.4411}.
 
 \bibitem{lee}
-Lee. Finding and certifying weighted minimum cuts with cut queries. November 2026. \url{https://arxiv.org/abs/2611.03107}.
+T. Lee. Finding and certifying weighted minimum cuts with cut queries. November 2026. \url{https://arxiv.org/abs/2611.03107}.
+
+\bibitem{li-panigrahi}
+J. Li and D. Panigrahi. Deterministic min-cut in poly-logarithmic max-flows. \emph{FOCS} (2020). \url{https://arxiv.org/abs/2004.07257}.
+
+\bibitem{chekuri-quanrud}
+C. Chekuri and K. Quanrud. Isolating cuts, (bi-)submodularity, and faster algorithms for connectivity. \emph{ICALP} (2021). \url{https://arxiv.org/abs/2103.12908}.
 
 \bibitem{cgjs}
 D. Chakrabarty, A. Graur, H. Jiang, and A. Sidford. Improved lower bounds for submodular function minimization. \url{https://arxiv.org/abs/2207.04342}.

@@ -34,11 +34,11 @@ We prove two sets of exact results in the value-query / CUT-query model over arb
   \item
     For every finite real normalized submodular function \(h\) on \(m \ge 1\) elements and every point \(b\) in its base polytope \(B ( h )\), there exists a family of \(O ( m \log ( 2 m ) )\) value queries forcing \(b \in B ( h ^{\prime} )\) for every consistent normalized submodular function \(h ^{\prime}\).
   \item
-    Consequently, \(O ( ( m + 1 ) \log ( 2 m + 2 ) )\) value queries certify the exact unconstrained minimum of any real-valued submodular function \(h\), with a combinatorial verifier (zonotope lower bound plus one sparse \(s - t\) max flow on at most \(\max ( 1 ,\allowbreak 2 m - 4 )\) edges) that requires no real-valued midpoint advice.
+    Consequently, \(O ( ( m + 1 ) \log ( 2 m + 2 ) )\) value queries certify the exact unconstrained minimum of any real-valued submodular function \(h\), with a combinatorial verifier (zonotope lower bound plus one \(s - t\) max flow on a graph with at most \(\max ( 1 ,\allowbreak 2 m - 4 )\) pair edges plus at most \(m\) terminal edges for the modular term) that requires no real-valued midpoint advice.
   \item
-    {\raggedright This directly addresses the \(\Theta ( n ^{2} )\) nondeterministic certificate barrier noted in Chakrabarty, Lee, Sidford, and Wong (STOC 2017,~\cite{clsw} \texttt{arXiv:1610.09800}, §1 pp.~2-3 and Appendix D) and Coullard (2003)~\cite{coullard}, and shows (paired with Chakrabarty, Graur, Jiang, and Sidford's~\cite{cgjs} \(\Omega ( n \log n )\) deterministic SFM lower bound, \texttt{arXiv:2207.04342}) that \(\Omega ( n \log n )\) is within a constant factor of the strongest possible certificate-based SFM lower bound.\par}
+    {\raggedright Chakrabarty, Lee, Sidford, and Wong (STOC 2017,~\cite{clsw} \texttt{arXiv:1610.09800}, §1 pp.~2-3 and Appendix D) described a quadratic-query certificate via convex combinations of greedy bases (see also Coullard (2003)~\cite{coullard}). Our bound reduces the number of values needed for verification to \(O ( m \log ( 2 m ) )\); paired with Chakrabarty, Graur, Jiang, and Sidford's~\cite{cgjs} \(\Omega ( n \log n )\) deterministic SFM lower bound (\texttt{arXiv:2207.04342}), this shows that \(\Omega ( n \log n )\) is within a constant factor of the strongest possible certificate-based SFM lower bound. It gives neither a search algorithm with that bound nor a matching certificate lower bound.\par}
   \item
-    Extending isolating-cut localization (Lee, \texttt{arXiv:2611.03107}~\cite{lee}, Lemma 11) and adding projected-maximum terminal halving yields \(O ( n \log ^{3} ( 2 n ) )\) value-query certificates for a nontrivial global minimum cut of \textbf{every} real-valued normalized symmetric submodular function on \(n \ge 2\) vertices, including unrestricted-rank weighted hypergraphs. This rules out any \(n ^{1 + c}\) deterministic lower bound via certificate complexity.
+    Lee (2026, \texttt{arXiv:2611.03107}~\cite{lee}, Theorem 1) certifies an exact minimum shore and its value in weighted undirected graphs with \(O ( n \log ^{2} ( 2 n ) )\) CUT queries. We obtain \(O ( n \log ^{3} ( 2 n ) )\) value-query certificates for a nontrivial global minimum cut of \textbf{every} real-valued normalized symmetric submodular function on \(n \ge 2\) vertices, including unrestricted-rank weighted hypergraphs, remaining valid against every consistent normalized symmetric submodular function. We use the isolating-cut framework of Li and Panigrahi~\cite{li-panigrahi} and Chekuri and Quanrud~\cite{chekuri-quanrud} and Lee's certification and terminal-halving scheme (Lemmas 11-13), replacing graph flows and splitting-off with pinned SFM certificates and a maximizer of the projected function. This rules out any \(n ^{1 + c}\) deterministic lower bound via certificate complexity.
   \item
     \emph{Scope limits:} These are certificate-existence and verification theorems. They do not provide a subquadratic algorithm to discover the certificate, do not give an \(O ( n )\) certificate, and do not prove any adaptive lower bound above \(n\).
   \end{itemize}
@@ -52,16 +52,14 @@ We prove two sets of exact results in the value-query / CUT-query model over arb
   \item
     One-pass adversarial insertion-stream space is \(\Theta _{r} ( n ^{r} )\) bits for fixed even \(r \ge 2\) and \(\Theta _{r} ( n ^{r - 1} \log n )\) bits for fixed odd \(r \ge 3\).
   \item
-    For graphs (\(r = 2\)), the \(\Theta ( n ^{2} / \log n )\) one-round answer to Kenneth-Mordoch and Krauthgamer (ESA 2025, §2.5) is a direct corollary of Zelke's (2011)~\cite{zelke} INDEX construction (see ITCS 2025, \texttt{arXiv:2412.01143}, Appendix A.1) and Grebinski and Kucherov's (Algorithmica 2000)~\cite{gk} nonadaptive reconstruction. The new contribution here is the fixed-rank parity classification for optimization (even on odd-uniform hypergraphs where edge recovery is impossible) and the unrestricted-rank \(\Theta ( 2 ^{n} )\) bound.
+    For graphs (\(r = 2\)), the \(\Theta ( n ^{2} / \log n )\) one-round answer to Kenneth-Mordoch and Krauthgamer (ESA 2025, §2.5) is a direct corollary of Zelke's (2011)~\cite{zelke} INDEX construction (see ITCS 2025, \texttt{arXiv:2412.01143}, Appendix A.1) and Grebinski and Kucherov's (Algorithmica 2000)~\cite{gk} nonadaptive reconstruction. Chakrabarty and Liao (ESA 2026, \texttt{arXiv:2607.01216})~\cite{chakrabarty-liao} proved a parity distinction for hyperedge reconstruction. We prove tight one-round bounds for finding a minimum shore or its value, including on odd-uniform inputs for which reconstruction is impossible, and the unrestricted-rank \(\Theta ( 2 ^{n} )\) bound.
   \end{itemize}
 \end{enumerate}
 \end{abstract}
 
-\textbf{Audit status:} Independently audited by Claude Opus 5.5 in {61-audit-report58.md} (\texttt{VERDICT:\ PROOF\ HOLDS\ WITH\ FIXES}, independent ratings 7/10 for the certificate theorems, 5/10 for the one-round/one-pass classification, and 7/10 overall). This finalized manuscript folds in Opus 61b's self-contained coin-weighing repair G1 (replacing the unproved Bshouty-Mazzawi Theorem 2 citation) and editorial fixes E1 through E6, and omits the lower-priority subsidiary notes from report 58 that were not fully audited.
-
 \section{\texorpdfstring{Exact \(O ( m \log m )\) certificates for submodular base polytopes and SFM}{Exact O ( m \textbackslash log m ) certificates for submodular base polytopes and SFM}}\label{exact-om-log-m-certificates-for-submodular-base-polytopes-and-sfm}
 
-Let \(E\) have \(m \ge 1\) elements, and let \(h : 2 ^{E} \to \mathbb{R}\) be any finite real submodular function normalized by \(h ( \varnothing ) = 0\) (neither monotonicity nor symmetry is assumed). Write \(x ( S ) = \sum _{i \in S} x _{i}\) and \(B ( h ) = \{ x \in \mathbb{R} ^{E} : x ( E ) = h ( E ) ,\allowbreak x ( S ) \le h ( S ) for \text{ all } S \subseteq E \}\).
+Let \(E\) have \(m \ge 1\) elements, and let \(h : 2 ^{E} \to \mathbb{R}\) be any finite real submodular function normalized by \(h ( \varnothing ) = 0\) (neither monotonicity nor symmetry is assumed). Write \(x ( S ) = \sum _{i \in S} x _{i}\) and \(B ( h ) = \{ x \in \mathbb{R} ^{E} : x ( E ) = h ( E ) ,\allowbreak x ( S ) \le h ( S ) \text{ for all } S \subseteq E \}\).
 
 \begin{theorem}[{base-polytope membership certificate}]\label{theorem:1}
 
@@ -74,7 +72,7 @@ For every \(b \in B ( h )\), there exists a family of \(O ( m \log ( 2 m ) )\) i
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \emph{Midpoint theorem inside \(\operatorname{aff} B ( h )\).} Note \(B ( h )\) is a nonempty bounded polytope (it contains \(b\), and every coordinate satisfies \(h ( E ) - h ( E \setminus \{ i \} ) \le x _{i} \le h ( \{ i \} )\)). Identify its affine hull \(\operatorname{aff} B ( h )\) with \(\mathbb{R} ^{d}\), where \(d = \operatorname{dim} B ( h ) \le m - 1\). Every \(b \in B ( h )\) is the midpoint \(( y + z ) / 2\) of two points \(y ,\allowbreak z\) lying on faces of \(B ( h )\) of dimension at most \(\left\lceil d / 2 \right\rceil \le \left\lceil ( m - 1 ) / 2 \right\rceil\). For positive even \(d\), this is Dobbins~\cite{dobbins} (Inventiones Mathematicae 199, 2015, \texttt{arXiv:1312.4411}, Theorem 1) with \(n = 2\). For odd \(d\), apply the even theorem to \(B ( h ) \times [ 0 ,\allowbreak 1 ]\) at \(( b ,\allowbreak 0 )\): nonnegativity of the last coordinate forces both summands onto \(B ( h ) x \{ 0 \}\), where projecting minimal faces preserves dimension, giving \(\le \left\lceil d / 2 \right\rceil\). For \(d = 0\), set \(y = z = b\). (An elementary self-contained proof for \(n = 2\) follows by taking a generic interior target \(p\), forming the centrally symmetric polytope \(K = P \cap ( 2 p - P )\), observing that minimal \(P\)-face dimensions of \(( x ,\allowbreak 2 p - x )\) sum to \(d\) at vertices of \(K\) and \(d + 1\) on edge interiors so the first dimension changes by at most 1 between edge endpoints along a vertex path from \(x\) to \(2 p - x\), and passing to general targets by compactness.)
+  \emph{Midpoint theorem inside \(\operatorname{aff} B ( h )\).} Note \(B ( h )\) is a nonempty bounded polytope (it contains \(b\), and every coordinate satisfies \(h ( E ) - h ( E \setminus \{ i \} ) \le x _{i} \le h ( \{ i \} )\)). Identify its affine hull \(\operatorname{aff} B ( h )\) with \(\mathbb{R} ^{d}\), where \(d = \operatorname{dim} B ( h ) \le m - 1\). Every \(b \in B ( h )\) is the midpoint \(( y + z ) / 2\) of two points \(y ,\allowbreak z\) lying on faces of \(B ( h )\) of dimension at most \(\left\lceil d / 2 \right\rceil \le \left\lceil ( m - 1 ) / 2 \right\rceil\). For positive even \(d\), this is Dobbins~\cite{dobbins} (Inventiones Mathematicae 199, 2015, \texttt{arXiv:1312.4411}, Theorem 1) with \(n = 2\). For odd \(d\), apply the even theorem to \(B ( h ) \times [ 0 ,\allowbreak 1 ]\) at \(( b ,\allowbreak 0 )\): nonnegativity of the last coordinate forces both summands onto \(B ( h ) \times \{ 0 \}\), where projecting minimal faces preserves dimension, giving \(\le \left\lceil d / 2 \right\rceil\). For \(d = 0\), set \(y = z = b\). (An elementary self-contained proof for \(n = 2\) follows by taking a generic interior target \(p\), forming the centrally symmetric polytope \(K = P \cap ( 2 p - P )\), observing that minimal \(P\)-face dimensions of \(( x ,\allowbreak 2 p - x )\) sum to \(d\) at vertices of \(K\) and \(d + 1\) on edge interiors so the first dimension changes by at most 1 between edge endpoints along a vertex path from \(x\) to \(2 p - x\), and passing to general targets by compactness.)
 \item
   \emph{Tight-set chains and block minors.} For any \(y \in B ( h )\), its tight sets \(\{ T \subseteq E : y ( T ) = h ( T ) \}\) contain \(\varnothing\) and \(E\) and form a lattice under union and intersection (by submodularity of \(h\) and additivity of \(y\)). Choose a maximal chain of tight sets \(\varnothing = C _{0} \subset C _{1} \subset \ldots \subset C _{k} = E\) and set blocks \(D _{i} = C _{i} \setminus C _{i - 1}\). Every tight set \(T\) is a union of whole blocks (otherwise \(( T \cap C _{i} ) \cup C _{i - 1}\) is a strictly intermediate tight set). Thus the minimal face containing \(y\) is defined by fixing the \(k\) block sums, and has dimension \(m - k = \sum _{i = 1} ^{k} ( \vert D _{i} \vert - 1 )\). Define the normalized submodular minor \(h _{i} ( X ) = h ( C _{i - 1} \cup X ) - h ( C _{i - 1} )\) on \(X \subseteq D _{i}\). Tightness of \(C _{i - 1}\) and \(C _{i}\) gives \(y \vert _{D _{i}} \in B ( h _{i} )\).
 
@@ -93,21 +91,118 @@ For every \(b \in B ( h )\), there exists a family of \(O ( m \log ( 2 m ) )\) i
 
 \end{proof}
 
-\begin{theorem}[{exact SFM certificate and combinatorial zonotope verifier}]\label{theorem:2}
-
-For any real-valued submodular function \(h\) on \(m \ge 0\) free elements, \(O ( ( m + 1 ) \log ( 2 m + 2 ) )\) value queries certify its exact unconstrained minimum (and a minimizing set \(S ^{*}\)) against all consistent real submodular functions. Moreover, the chain partitions alone define a sparse graph \(G\) with at most \(\max ( 1 ,\allowbreak 2 m - 4 )\) nonnegative edges (none for \(m = 1\)) and a modular function \(c\) such that \(Q ( S ) = c ( S ) + \operatorname{cut} _{G} ( S )\) satisfies \(\min _{\mathrm{S}} Q ( S ) = \min _{\mathrm{S}} h ( S )\) and \(Q ( S ) \le h ^{\prime} ( S ) - h ^{\prime} ( \varnothing )\) for every \(S\) and every consistent \(h ^{\prime}\).
-
+\begin{theorem}[Exact SFM certificate and combinatorial zonotope verifier]
+\label{theorem:2}
+Let \(h:2^E\to\mathbb R\) be submodular, \(m=|E|\ge0\). There
+exist \(O((m+1)\log(2m+2))\) value queries, including
+\(\varnothing\) and a minimizer \(S^*\), that force \(S^*\) and its
+queried value to be optimal for every submodular \(h'\) agreeing
+with the answers. The chain partitions and queried values define
+a modular function \(c(S)=\sum_{i\in S}c_i\) and a graph \(G\)
+with at most \(\max\{1,2m-4\}\) nonnegative pair edges (none if
+\(m\le1\)). With \(Q(S)=c(S)+\operatorname{cut}_G(S)\), one has
+\[
+ Q(S)\le h'(S)-h'(\varnothing)\quad(S\subseteq E),\qquad
+ \min_{S\subseteq E}Q(S)=Q(S^*)=h(S^*)-h(\varnothing).
+\]
+Thus \(h(\varnothing)+\min Q\) certifies the original minimum.
+Minimizing \(Q\) requires at most one \(s\)-\(t\) maximum flow
+with these pair edges and at most \(m\) additional terminal edges;
+no real-valued midpoint advice is required.
 \end{theorem}
 
 \begin{proof}
+Query \(h(\varnothing)\). For \(m=0\), use \(S^*=\varnothing\)
+and \(Q=0\). Otherwise set \(F(S)=h(S)-h(\varnothing)\);
+for a consistent competitor use
+\(F'(S)=h'(S)-h'(\varnothing)\). The two offsets agree.
+For normalized \(F\),
+\[
+ \mu:=\min_{S\subseteq E}F(S)
+     =\max_{b\in B(F)}\sum_{i\in E}\min(0,b_i).
+\]
+Indeed, for \(x\in[0,1]^E\), sorting in decreasing order gives
+\(\max_{b\in B(F)}b\cdot x=\int_0^1 F(\{i:x_i\ge t\})\,dt\):
+the base inequalities bound each prefix sum, and the vector of
+successive prefix differences attains all these bounds. That
+vector belongs to the base by diminishing returns and telescoping.
+The minimum over the cube of the integral equals \(\min F\), since
+it is an average of set values and indicators attain every set
+value. Interchange min and max by the bilinear minimax theorem on
+the compact convex cube and base. Minimizing \(b\cdot x\) over the
+cube gives the displayed sum.
 
-Subtract \(h ( \varnothing )\) to normalize (for \(m = 0\), one query suffices). By Edmonds's min-max identity (proved over arbitrary reals by applying Sion's minimax theorem to the bilinear form \(x \cdot b\) on the compact convex cube \([ 0 ,\allowbreak 1 ] ^{m}\) and base polytope \(B ( h )\), using the Lovasz extension), \(\min _{\mathrm{S}} h ( S ) = \max _{b \in B ( h )} \sum _{i} \min ( 0 ,\allowbreak b _{i} )\). Certifying an attaining \(b \in B ( h )\) by Theorem 1 and querying \(h ( \varnothing )\) and an attaining set \(S ^{*}\) forces \(h ^{\prime} ( S ^{\prime} ) - h ^{\prime} ( \varnothing ) \ge b ( S ^{\prime} ) \ge \sum _{i} \min ( 0 ,\allowbreak b _{i} ) = h ^{\prime} ( S ^{*} ) - h ^{\prime} ( \varnothing )\) for every consistent \(h ^{\prime}\) and every \(S ^{\prime}\). Any pinned minimization problem fixing disjoint \(L\) inside and \(R\) outside reduces to \(h ( X ) = f ( L \cup X )\) on \(V \setminus ( L \cup R )\), costing one original query per call.
+Fix an attaining \(b\) and a minimizer \(S^*\) of \(F\).
+Query \(h(S^*)\) and use Theorem~\ref{theorem:1} for \(b\) and
+\(F\), answering each normalized query by subtracting the known
+offset. Then \(b\in B(F')\) for every consistent competitor, and
+\[
+ F'(S)\ge b(S)\ge\sum_i\min(0,b_i)=\mu
+       =F(S^*)=F'(S^*) .
+\]
+In particular the same queried minimizer works for the unnormalized
+functions. Pinning disjoint sets \(L\) in and \(R\) out amounts to
+using \(h(X)=f(L\cup X)\) on \(E=V\setminus(L\cup R)\); its offset
+is the queried \(f(L)\), not necessarily zero.
 
-\emph{Zonotope verifier without real-valued midpoint advice.} Discard the points \(b ,\allowbreak y ,\allowbreak z\) and keep only the recursion tree of chains and queried values. Build a set \(Z \subseteq \mathbb{R} ^{E}\) bottom-up: at a size-1 leaf take the queried point; at a size-2 leaf with normalized values \(a = h ( \{ i \} )\), \(b _{0} = h ( \{ j \} )\), \(t = h ( \{ i ,\allowbreak j \} )\), take the entire base segment centered at \(( a - w ,\allowbreak b _{0} - w )\) of direction \(e _{i} - e _{j}\) and radius \(w = ( a + b _{0} - t ) / 2 \ge 0\); at a chain take the Cartesian product of child sets; at a midpoint node take the Minkowski average \(( Z _{1} + Z _{2} ) / 2\). By step 2 of Theorem 1 and convexity, \(Z \subseteq B ( h ^{\prime} )\) for every consistent \(h ^{\prime}\), and \(b \in Z\) by construction. Thus \(Z\) is a translate of a Minkowski sum of pair-direction segments, whose support function on indicators \(1 _{\mathrm{S}}\) is \(Q ( S ) = c ( S ) + \operatorname{cut} _{G} ( S )\) (each segment of radius \(w\) contributes an undirected edge scaled by \(1 / 2\) per midpoint ancestor). Inducting on deficit \(d _{0} = m - 1\) (\(\le 0 ,\allowbreak 1 ,\allowbreak 2\) leaves for \(d _{0} = 0 ,\allowbreak 1 ,\allowbreak 2\); for \(d _{0} \ge 3\), each endpoint contributes \(\le 2 \left\lceil d _{0} / 2 \right\rceil - 2\), totaling \(\le 4 \left\lceil d _{0} / 2 \right\rceil - 4 \le 2 d _{0} - 2 = 2 m - 4\)) bounds the edge count by \(\max ( 1 ,\allowbreak 2 m - 4 )\). Since \(b \in Z \subseteq B ( h ^{\prime} )\), \(\sum _{i} \min ( 0 ,\allowbreak b _{i} ) \le \min _{\mathrm{S}} Q ( S ) \le Q ( S ^{*} ) \le h ^{\prime} ( S ^{*} ) = \sum _{i} \min ( 0 ,\allowbreak b _{i} )\). Minimizing \(c ( S ) + \operatorname{cut} _{G} ( S )\) reduces to a single standard \(s - t\) maximum flow on \(G\), verifiable in \(O ( m \log ( 2 m ) )\) exact oracle operations given the combinatorial chain tree and flow.
+For the verifier retain the chain recursion of
+Theorem~\ref{theorem:1} and the queried values, not the points
+chosen in the midpoint decompositions. Construct a set \(Z\)
+bottom up using the \emph{normalized minor} at each node. A
+singleton leaf gives its one base point. At a two-element leaf
+\(i,j\), write \(a_i,a_j,t\) for its two singleton values and
+its full-set value. The base is the segment centered at
+\((a_i-w,a_j-w)\) with displacements
+\([-w,w](\mathbf e_i-\mathbf e_j)\), where
+\(w=(a_i+a_j-t)/2\ge0\). At a chain take the Cartesian product
+over its disjoint blocks; at a midpoint take the Minkowski average
+of the two endpoint sets. The chain-gluing inequality in the
+proof of Theorem~\ref{theorem:1} and convexity give
+\(Z\subseteq B(F')\) at the root for every consistent competitor.
+The choices made for the actual \(F\) show inductively that \(Z\)
+contains the chosen \(b\).
 
+Products on disjoint coordinates and Minkowski averaging preserve
+the description as a translate of a sum of pair-direction segments.
+Let \(c\) be the resulting center. A leaf segment of radius \(w\)
+with \(j\) midpoint ancestors contributes a pair of weight
+\(2^{-j}w\): its support function at \(\mathbf1_S\) is this
+weight times the indicator that \(S\) separates its ends. Hence
+\[
+ \max_{z\in Z}z(S)=c(S)+\operatorname{cut}_G(S)=Q(S).
+\]
+To count segments put \(d_0=m-1\). For deficits \(0,1,2\) there
+are at most \(0,1,2\) two-element leaves, respectively: at deficit
+two each endpoint has total child deficit at most one. For
+\(d_0\ge3\) each endpoint has child deficits summing to at most
+\(a=\lceil d_0/2\rceil\ge2\). If all are at most one, there are
+at most \(a\le2a-2\) segments at that endpoint. Otherwise use
+the inductive bound \(2d_i-2\) for each child of deficit \(d_i\ge2\),
+one for deficit one, zero for deficit zero. The sum is at most
+\(2a-2\) since at least one child saves two relative to \(2d_i\).
+Thus both endpoints give at most
+\(4\lceil d_0/2\rceil-4\le2d_0-2=2m-4\). This counts pair
+segments before parallel edges are combined.
+
+Since \(b\in Z\subseteq B(F')\), we have \(b(S)\le Q(S)\le F'(S)\).
+In particular,
+\[
+ \mu\le\min_{S\subseteq E}Q(S)\le Q(S^*)\le F'(S^*)=\mu .
+\]
+There is no change of offset in this chain. To minimize \(Q\), put
+\(S\) on the source side; add \(i\to t\) of capacity \(c_i\) if
+\(c_i>0\), and \(s\to i\) of capacity \(-c_i\) if \(c_i<0\).
+No edge is needed at \(c_i=0\). The network cut capacity plus
+\(\sum_{i:c_i<0}c_i\) equals \(Q(S)\) for every \(S\). A maximum
+flow and matching cut certify its minimum. Adding the queried
+\(h(\varnothing)\) gives \(h(S^*)=\min h\). The oracle count is
+that of Theorem~\ref{theorem:1} plus at most two queries; all
+network capacities are computed from the partitions and answers.
 \end{proof}
 
 \section{\texorpdfstring{Exact \(O ( n \log ^{3} n )\) certificates for symmetric submodular min-cut}{Exact O ( n \textbackslash log \^{}\{3\} n ) certificates for symmetric submodular min-cut}}\label{exact-on-log3-n-certificates-for-symmetric-submodular-min-cut}
+
+Lee (2026, Theorem 1 and Lemmas 11-13)~\cite{lee} certifies an exact minimum shore and its value in weighted undirected graphs with \(O ( n \log ^{2} ( 2 n ) )\) CUT queries using simultaneous isolating certificates and maximum-cut terminal halving via fractionally split-off graph flows. Here we combine the isolating-cut framework of Li and Panigrahi~\cite{li-panigrahi} and Chekuri and Quanrud~\cite{chekuri-quanrud} with Lee's certification and terminal-halving scheme, replacing graph flows and splitting-off with Theorem~\ref{theorem:2}'s pinned SFM certificates and a maximizer of the projected function so that certification holds against every consistent normalized symmetric submodular function.
 
 Let \(V\) have \(n \ge 2\) vertices and let \(f : 2 ^{V} \to \mathbb{R}\) be any real-valued normalized (\(f ( \varnothing ) = f ( V ) = 0\)) symmetric (\(f ( S ) = f ( V \setminus S )\)) submodular function, with nontrivial minimum \(\lambda = \min _{\varnothing \ne S \ne V} f ( S ) \ge 0\).
 
@@ -163,34 +258,170 @@ For each fixed rank bound \(r \ge 2\), write \(d = 2 \left\lfloor r / 2 \right\r
   \(\Theta _{r} ( n ^{r - 1} )\) when \(r = d + 1\) is odd.
 \end{itemize}
 
-For adversarial one-pass insertion-only streams of distinct hyperedges of rank at most \(r\), the worst-case space in bits is \(\Theta _{r} ( n ^{r} )\) for even \(r \ge 2\) and \(\Theta _{r} ( n ^{r - 1} \log n )\) for odd \(r \ge 3\). The upper bounds are deterministic; the lower bounds hold on \(r\)-uniform hypergraphs with positive unique optimum.
+For adversarial one-pass insertion-only streams of distinct hyperedges of rank at most \(r\), the worst-case space in bits is \(\Theta _{r} ( n ^{r} )\) for even \(r \ge 2\) and \(\Theta _{r} ( n ^{r - 1} \log n )\) for odd \(r \ge 3\). The upper bounds are deterministic; the lower bounds hold on \(r\)-uniform hypergraphs with a positive unique minimum bipartition (a unique minimum shore up to complement).
 
-\emph{Credit for \(r = 2\).} For graphs (\(r = 2\)), the \(\Theta ( n ^{2} / \log n )\) one-round bound answering Kenneth-Mordoch and Krauthgamer (ESA 2025, §2.5)~\cite{kmk} follows directly from Zelke's (2011)~\cite{zelke} INDEX reduction (see ITCS 2025, \texttt{arXiv:2412.01143}, Appendix A.1) using public coins to share the nonadaptive query list, paired with Grebinski and Kucherov's (Algorithmica 2000)~\cite{gk} additive reconstruction.
+\emph{Credit for \(r = 2\) and reconstruction parity.} For graphs (\(r = 2\)), the \(\Theta ( n ^{2} / \log n )\) one-round bound answering Kenneth-Mordoch and Krauthgamer (ESA 2025, §2.5)~\cite{kmk} follows directly from Zelke's (2011)~\cite{zelke} INDEX reduction (see ITCS 2025, \texttt{arXiv:2412.01143}, Appendix A.1) using public coins to share the nonadaptive query list, paired with Grebinski and Kucherov's (Algorithmica 2000)~\cite{gk} additive reconstruction. Chakrabarty and Liao (ESA 2026)~\cite{chakrabarty-liao} proved a parity distinction for hyperedge reconstruction; here we prove tight one-round bounds for finding a minimum shore or its value, including on odd-uniform inputs for which reconstruction is impossible.
 
 \end{theorem}
 
-\subsection{\texorpdfstring{Even-rank lower bound (\(\Omega _{r} ( n ^{d} / \log n )\) queries, \(\Omega _{r} ( n ^{d} )\) bits)}{Even-rank lower bound (\textbackslash Omega \_\{r\} ( n \^{}\{d\} / \textbackslash log n ) queries, \textbackslash Omega \_\{r\} ( n \^{}\{d\} ) bits)}}\label{even-rank-lower-bound-omega_rnd-log-n-queries-omega_rnd-bits}
+\subsection{Even-rank lower bound}
+\label{even-rank-lower-bound-omega_rnd-log-n-queries-omega_rnd-bits}
+Fix even \(r=d\ge2\) and \(m\ge d\). On \(m\) labeled data vertices
+Alice has \(M=\binom{m}{d}\) independent fair bits
+\(X=(X_T)_{|T|=d}\). She inserts \(T\) exactly when \(X_T=1\).
+Let \(A_{\rm inc}\) encode, in fixed-width fields and public order,
+the counts \(D(T)\) of Alice edges containing \(T\), for all
+\(1\le |T|<d\). There are \(O_d(m^{d-1})\) fields with entries
+at most \(M\), so their total length is
+\(a_m=O_d(m^{d-1}\log m)=o(M)\).
 
-Alice holds \(M = \binom{m}{d}\) independent uniform bits \(X\) indexed by \(d\)-subsets of \(m\) data vertices, inserting the \(d\)-edges with bit 1, and sends Bob all incidence counts \(D ( T )\) (number of Alice edges containing \(T\)) for \(1 \le \vert T \vert < d\), costing \(O _{d} ( m ^{d - 1} \log m )\) bits. Bob is given a \(d\)-set \(S\) and wants its bit \(x\). Because \(d\) is even, inclusion-exclusion gives Alice's cut on \(S\) as \(p - 2 x\), where \(p = \sum _{\varnothing \ne T \subset S} ( - 1 ) ^{\vert T \vert + 1} D ( T )\) is known to Bob.
+Bob is given a \(d\)-set \(S\) and wants \(x=X_S\). He computes
+\[
+ p=\sum_{\varnothing\ne T\subsetneq S}(-1)^{|T|+1}D(T).
+\]
+Inclusion-exclusion gives \(p-x\) Alice edges meeting \(S\),
+since \(d\) is even. Only \(S\) itself can be contained in \(S\),
+so the Alice cut at \(S\) is \(p-2x\).
 
-Reserve two disjoint public pools \(A _{0} ,\allowbreak B _{0}\) of \(L = 4 d m + 4\) new vertices each, plus a vertex \(z\). Bob makes each pool a complete \(d\)-uniform hypergraph, attaches every vertex of \(S\) to \(A _{0}\) (and every vertex of \(data \setminus S\) to \(B _{0}\)) by all \(d\)-edges using that vertex plus \(d - 1\) pool vertices (forming clusters \(A\) and \(B\)), adds two distinct cross edges between \(A _{0}\) and \(B _{0}\), and attaches \(z\) to \(B _{0}\) with \(p + 1\) distinct edges using \(( d - 1 )\)-subsets of \(B _{0}\). Since \(p + 1 \le d \binom{m - 1}{d - 1} + 3 < \binom{L - 1}{d - 1}\), all Bob edges are simple and disjoint from Alice's, and any cut splitting a pool or separating a data vertex from its cluster costs at least \(\binom{L - 1}{d - 1} > \max ( u ,\allowbreak v )\). The only three cheap cuts isolate \(A\) (cost \(u = 2 + p - 2 x\)), \(z\) (cost \(v = p + 1\)), or \(B\) (cost \(u + v\)), with \(u < v\) iff \(x = 1\) and no ties by parity.
+Use public disjoint pools \(A_0,B_0\) of size \(L=4dm+4\) and
+one extra vertex \(z\). Bob inserts the complete \(d\)-uniform
+hypergraph on each pool. Attach each data vertex of \(S\) to
+\(A_0\), and each remaining data vertex to \(B_0\), by all edges
+consisting of that vertex and \(d-1\) vertices of its assigned
+pool. Call the clusters \(A,B\). Add two distinct \(d\)-edges
+meeting both pools and using only pool vertices. Attach \(z\) to
+\(B_0\) by \(v=p+1\) distinct edges using \(d-1\) pool vertices.
+These edges are simple and disjoint from Alice's. Indeed,
+\(0\le p-2x\le d\binom{m-1}{d-1}\) by summing degrees in \(S\).
+Thus \(v\ge1\) and both \(v\) and \(u=2+p-2x\) are less than
+\(\binom{L-1}{d-1}\) for all sufficiently large \(m\) (the ratio
+\(\binom{L-1}{d-1}/\binom{m-1}{d-1}\) tends to
+\((4d)^{d-1}>d\)). In particular there are enough attachment
+edges. A cut splitting a pool costs at least
+\(\binom{L-1}{d-1}\): its internal cost at side size \(j\) is
+\(\binom Ld-\binom jd-\binom{L-j}d\), minimized over
+\(1\le j<L\) at an endpoint by discrete concavity. With pools
+intact, misplacing a data vertex costs \(\binom L{d-1}\).
+All such cuts cost more than \(\max(u,v)\). With both clusters
+intact the three cuts up to complement isolate \(A,z,B\), at
+cost \(u,v,u+v\), respectively. The minimum is positive and
+unique up to complement; \(u<v\) iff \(x=1\). A reported shore
+therefore gives the bit, and a reported optimum value gives it
+by testing whether the value is less than \(v\).
 
-In a one-round CUT algorithm, Alice and Bob share the fixed query sets via public coins \(R\), Alice sends her integer cut vector \(W\) (\(O _{d} ( \log m )\) bits per query) plus the \(o ( M )\) incidence advice, and Bob adds his own cut values to decode the unique optimum (or its value) and recover \(x\). By Fano's inequality and conditional entropy subadditivity, \(\vert W \vert \ge I ( X ; W \vert R ) \ge M ( 1 - h _{2} ( 1 / 3 ) )\), giving \(q = \Omega _{d} ( m ^{d} / \log m ) = \Omega _{r} ( n ^{d} / \log n )\) queries (and \(\Omega _{r} ( n ^{d} )\) streaming bits when Alice sends her memory state).
+Let \(R\) be public randomness independent of \(X\), including
+the algorithm's coins. Its one-round query list is fixed given
+\(R\). Let \(W\) encode Alice's answers in that list, with at most
+\(q\lceil\log_2(M+1)\rceil\) bits for at most \(q\) queries,
+padding if needed. Bob receives \((W,A_{\rm inc})\), adds his
+contributions to the answers, and decodes as above. For streaming,
+let \(W\) instead be Alice's memory state after her insertions:
+Bob resumes on his own edges, using fresh continuation coins
+as needed. In either case for every index \(S\) there is a decoder
+from \(Y=(R,W,A_{\rm inc})\) with error probability at most \(1/3\).
+Indeed each joint input is independent of the algorithm coins, and
+the guarantee holds for each input. Binary Fano gives
+\(H(X_S\mid Y)\le h_2(1/3)\), where \(h_2\) is binary entropy.
+Put \(\kappa=1-h_2(1/3)>0\). Independence and conditional entropy
+subadditivity give
+\[
+ \begin{split}
+ |W|+a_m &\ \ge I(X;W,A_{\rm inc}\mid R)\\
+ &=M-H(X\mid R,W,A_{\rm inc})
+   \ \ge M-\sum_{|S|=d}H(X_S\mid Y)\ \ge\kappa M .
+ \end{split}
+\]
+Here \(|W|\) denotes the fixed-width worst-case message budget;
+the first bound follows by conditional message entropy. For all
+sufficiently large \(m\),
+\(|W|\ge\kappa M-a_m\ge\kappa M/2\).
+Hence \(q=\Omega_d(m^d/\log m)\), or the streaming state has
+\(\Omega_d(m^d)\) bits. There are \(n=m+2L+1=\Theta_d(m)\)
+vertices. For intervening \(n\), take the largest fitting \(m\)
+and enlarge one pool by the unused vertices, including them in
+its internal edges and attachments; the separation bounds only
+increase. This gives the claimed bounds in \(n\).
 
-\subsection{\texorpdfstring{Odd-rank lower bound (\(\Omega _{r} ( n ^{d} )\) queries, \(\Omega _{r} ( n ^{d} \log n )\) bits)}{Odd-rank lower bound (\textbackslash Omega \_\{r\} ( n \^{}\{d\} ) queries, \textbackslash Omega \_\{r\} ( n \^{}\{d\} \textbackslash log n ) bits)}}\label{odd-rank-lower-bound-omega_rnd-queries-omega_rnd-log-n-bits}
+\subsection{Odd-rank lower bound}
+\label{odd-rank-lower-bound-omega_rnd-queries-omega_rnd-bits}
+Now fix \(r=d+1\) with even \(d\ge2\). Alice holds
+\(M=\binom{m}{d}\) independent uniform \(b\)-bit unsigned words
+\(X_T\), \(b=\lfloor\log_2 m\rfloor\). Reserve \(2m\) labeled
+markers. For each \(d\)-set \(T\), insert \(T\) together with
+each of the first \(2X_T\) markers, giving distinct \(r\)-edges.
+For each nonempty data set \(U\) with \(|U|<d\), send its
+incidence count \(D(U)\) as \(A_{\rm inc}\). Each count is at
+most \(2mM\), so \(a_m=|A_{\rm inc}|=O_d(m^{d-1}\log m)
+=o(M)\), in particular \(a_m=o(bM)\). For a target \(d\)-set
+\(S\), define \(p\) by the same proper-subset sum as above.
+With all markers opposite \(S\), no Alice edge lies in \(S\).
+The order-\(d\) term in inclusion-exclusion is
+\(-D(S)=-2X_S\). Thus Alice's cut is \(p-2X_S\).
 
-Here \(r = d + 1\). Alice holds independent uniform \(b\)-bit unsigned words \(x _{T}\) (\(b = \left\lfloor \log _{2} m \right\rfloor\)) for each \(d\)-subset \(T\) of \(m\) data vertices. Reserve \(2 m\) public marker vertices, and for each \(T\) insert the \(2 x _{T}\) distinct \(r\)-edges consisting of \(T\) plus one of the first \(2 x _{T}\) markers. Send Bob the incidence counts \(D ( U )\) for \(1 \le \vert U \vert < d\) (\(O _{d} ( m ^{d - 1} \log m )\) bits). Putting all markers on Bob's \(B\) side, no Alice edge lies inside \(A\), so Alice's cut on \(S\) equals \(p - 2 x _{\mathrm{S}}\) (\(d\) even, \(p\) known to Bob).
+For the bit in position \(j\) (most significant first), Bob is
+given the prefix \(X_{S,<j}\). Let \(h\) be the word with this
+prefix, a one at \(j\), and zeros below. Then \(X_{S,j}=1\)
+iff \(X_S\ge h\). Use \(v=3+p-2h\). If \(v\le0\), the known
+inequality \(X_S\le p/2<h\) lets Bob answer zero without a
+simulation. Otherwise use the same two-pool construction with
+uniformity \(r\): attach each data vertex in \(S\) to \(A_0\),
+all other data vertices \emph{and every marker} to \(B_0\), by
+all edges using that vertex and \(d\) vertices of the assigned
+pool. Fill the pools, add two cross edges, and attach \(z\) to
+\(B_0\) by exactly \(v\) distinct edges. Take \(L=C_d m\), with
+a fixed integer \(C_d\) large enough that, for sufficiently large
+\(m\),
+\[
+ \binom{L-1}{d}>2md\binom{m-1}{d-1}+4m+6 .
+\]
+Such a constant exists by the leading coefficients in degree \(d\).
+The Alice cut is at most \(2md\binom{m-1}{d-1}\) by summing
+degrees in \(S\), and \(p\) exceeds that cut by \(2X_S<2m\).
+Thus the displayed bound exceeds both \(u=2+p-2X_S\) and \(v\);
+all required edges exist and are distinct. The pool-split and
+misplacement bounds from the even case apply with \(d+1\) in
+place of \(d\). The three intact-cluster cuts again cost \(u,v,u+v\).
+Since \(u-v=2(h-X_S)-1\), the positive optimum is unique up to
+complement, and either the minimum shore or the test
+\(\min(u,v)<v\) gives the desired bit.
 
-Given a target bit position of \(x _{\mathrm{S}}\) and its higher-order bits (defining threshold \(h\) with that prefix, 1 in the target bit, and zeros below), the target bit is 1 iff \(x _{\mathrm{S}} \ge h\). Using \(r\)-uniform pools of size \(L = O _{d} ( m )\) satisfying \(\binom{L - 1}{d} > 2 m d \binom{m - 1}{d - 1} + 4 m + 6\), two cross edges, and \(v = 3 + p - 2 h\) edges attaching \(z\) to \(B _{0}\) (if \(v \le 0\), \(x _{\mathrm{S}} \le p / 2 < h\) so Bob outputs 0 immediately), isolating \(A\) costs \(u = 2 + p - 2 x _{\mathrm{S}}\) and \(u < v\) iff \(x _{\mathrm{S}} \ge h\), with unique optimum and distinct values. By the entropy chain rule from most significant to least significant bit inside each word and Fano's inequality, the message needs at least \(( 1 - h _{2} ( 1 / 3 ) ) b \binom{m}{d}\) bits, yielding \(q = \Omega _{d} ( m ^{d} ) = \Omega _{r} ( n ^{r - 1} )\) queries (at \(O _{d} ( \log m )\) bits per answer) and \(\Omega _{r} ( n ^{r - 1} \log n )\) streaming bits.
+As above, send the one-round cut vector \(W\) (or the streaming
+state \(W\)) \emph{and} \(A_{\rm inc}\); use independent public
+coins \(R\). Each cut-vector entry costs at most
+\(\lceil\log_2(2mM+1)\rceil=O_d(\log m)\) bits. For each \(S,j\)
+the decoder, including its immediate-answer branch, gives
+\[
+ H(X_{S,j}\mid R,W,A_{\rm inc},X_{S,<j})\le h_2(1/3).
+\]
+Subadditivity across words and the chain rule from most to least
+significant bit within a word now give
+\[
+ \begin{split}
+ I(X;W,A_{\rm inc}\mid R)
+ &= bM-H(X\mid R,W,A_{\rm inc})\\
+ &\ge bM-\sum_{S,j}
+       H(X_{S,j}\mid R,W,A_{\rm inc},X_{S,<j})
+ \ \ge \kappa bM .
+ \end{split}
+\]
+There is no free communication of all prefixes: the prefix for
+one target bit is side information in its conditional entropy.
+As \(I(X;W,A_{\rm inc}\mid R)\le |W|+a_m\),
+\(|W|\ge\kappa bM-a_m\ge\kappa bM/2\) for all sufficiently large
+\(m\). Thus \(q=\Omega_d(m^d)\) or the streaming state costs
+\(\Omega_d(m^d\log m)\) bits. Including markers, pools and \(z\)
+gives \(n=\Theta_d(m)\), with pool padding as before. These are
+the claimed \(\Omega_r(n^{r-1})\) and
+\(\Omega_r(n^{r-1}\log n)\) bounds.
 
-\subsection{Deterministic upper bounds (including Opus 61b's self-contained repair G1)}\label{deterministic-upper-bounds-including-opus-61bs-self-contained-repair-g1}
+\subsection{Deterministic upper bounds}\label{deterministic-upper-bounds}
 
-In \(\pm 1\) vertex signs, the uncut indicator of an edge \(e\) is \(2 ^{- \vert e \vert} ( \prod _{i \in e} ( 1 + s _{i} ) + \prod _{i \in e} ( 1 - s _{i} ) )\), where all odd monomials cancel. Hence the cut function of any rank-\(\le r\) hypergraph (even with mixed ranks and real weights) is a multilinear polynomial of degree at most \(d = 2 \left\lfloor r / 2 \right\rfloor\). Querying all subsets of size \(\le d\) in one batch determines all coefficients by triangular inversion, giving \(O _{r} ( n ^{d} )\) deterministic one-round queries (matching the odd-rank lower bound). For odd-rank streaming, maintaining the \(O _{r} ( n ^{r - 1} )\) integer polynomial coefficients through degree \(r - 1\) (each bounded in magnitude by twice the edge count) uses \(O _{r} ( n ^{r - 1} \log n )\) bits; for even-rank streaming, a bitmap over all \(O _{r} ( n ^{r} )\) possible edges uses \(O _{r} ( n ^{r} )\) bits.
+In \(\pm 1\) vertex signs, the uncut indicator of an edge \(e\) is \(2 ^{- \vert e \vert} ( \prod _{i \in e} ( 1 + s _{i} ) + \prod _{i \in e} ( 1 - s _{i} ) )\), where all odd monomials cancel. Hence the cut function of any rank-\(\le r\) hypergraph (even with mixed ranks and real weights) is a multilinear polynomial of degree at most \(d = 2 \left\lfloor r / 2 \right\rfloor\). Querying all subsets of size \(\le d\) in one batch determines all coefficients by triangular inversion, giving \(O _{r} ( n ^{d} )\) deterministic one-round queries (matching the odd-rank lower bound). For odd-rank streaming, switch to \(0 / 1\) membership variables \(x _{i}\): the cut indicator of each nonempty edge \(e\) is \(1 - \prod _{i \in e} ( 1 - x _{i} ) - \prod _{i \in e} x _{i}\), which has integer coefficients of magnitude at most 2, and the affine change of basis from \(\pm 1\) signs does not increase the degree above \(d = r - 1\). Maintaining the \(O _{r} ( n ^{r - 1} )\) integer membership-basis coefficients through degree \(r - 1\) (each bounded in magnitude by twice the edge count) uses \(O _{r} ( n ^{r - 1} \log n )\) bits; for even-rank streaming, a bitmap over all \(O _{r} ( n ^{r} )\) possible edges uses \(O _{r} ( n ^{r} )\) bits.
 
-\emph{Saving the logarithm at even rank (\(r = d\), self-contained repair G1).} In \(0 / 1\) membership variables, the cut indicator of \(e\) is \(1 - \prod _{i \in e} ( 1 - x _{i} ) - \prod _{i \in e} x _{i}\). For even \(d\), the degree-\(d\) coefficient of a \(d\)-set \(T\) is \(- 2\) if \(T\) is a top edge and \(0\) otherwise, and smaller edges contribute zero at degree \(d\). After querying all \(O _{d} ( n ^{d - 1} )\) subsets of size \(< d\) to determine all lower-degree terms, subtracting those terms from \(f ( S )\) and dividing by \(- 2\) gives \(e _{d} ( S )\), the number of \(d\)-edges contained inside \(S\). For every \(( d - 1 )\)-set \(W\) and every \(B \subseteq V \setminus W\), inclusion-exclusion gives the number of \(b \in B\) such that \(W \cup \{ b \}\) is a \(d\)-edge using \(2 ^{d - 1}\) values of \(e _{d}\):
+\emph{Saving the logarithm at even rank (\(r = d\)).} In \(0 / 1\) membership variables, the cut indicator of \(e\) is \(1 - \prod _{i \in e} ( 1 - x _{i} ) - \prod _{i \in e} x _{i}\). For even \(d\), the degree-\(d\) coefficient of a \(d\)-set \(T\) is \(- 2\) if \(T\) is a top edge and \(0\) otherwise, and smaller edges contribute zero at degree \(d\). After querying all \(O _{d} ( n ^{d - 1} )\) subsets of size \(< d\) to determine all lower-degree terms, subtracting those terms from \(f ( S )\) and dividing by \(- 2\) gives \(e _{d} ( S )\), the number of \(d\)-edges contained inside \(S\). For every \(( d - 1 )\)-set \(W\) and every \(B \subseteq V \setminus W\), inclusion-exclusion gives the number of \(b \in B\) such that \(W \cup \{ b \}\) is a \(d\)-edge using \(2 ^{d - 1}\) values of \(e _{d}\):
 
 \[
-\# \{ b \in B : W \cup \{ b \} is a \text{ d-edge } \} = \sum _{J \subseteq W} ( - 1 ) ^{\vert W \setminus J \vert} e _{d} ( J \cup B ) .
+\# \{ b \in B : W \cup \{ b \} \text{ is a } d\text{-edge} \} = \sum _{J \subseteq W} ( - 1 ) ^{\vert W \setminus J \vert} e _{d} ( J \cup B ) .
 \]
 
 Thus each additive query on the \(0 / 1\) link vector of \(W\) (length \(N = n - d + 1\)) reduces to \(2 ^{d - 1}\) CUT queries. By classical nonadaptive coin weighing (Lindstrom / Cantor-Mills / Erdos-Renyi counting), a fixed nonadaptive design of \(O ( N / \log N )\) weighings identifies any \(0 / 1\) vector of length \(N\). Running one nonadaptive design per \(( d - 1 )\)-set \(W\) uses \(\binom{n}{d - 1} 2 ^{d - 1} O ( n / \log n ) = O _{d} ( n ^{d} / \log n )\) deterministic one-round CUT queries, recovering every top edge and hence the entire cut function.
@@ -205,7 +436,7 @@ For every odd \(n \ge 5\) (and every even \(n \ge 6\) by reserving two public ro
 
 \begin{proof}
 
-Fix a public root \(r _{0}\) and partition \(V \setminus \{ r _{0} \} = A \cup B\) into two nonempty parts (same parity for odd \(n\)). For a proper part \(Z\), define the signed unit-weight expression \(D _{Z} = \sum _{U \subseteq Z} ( - 1 ) ^{\vert Z \vert - \vert U \vert} ( V \setminus U )\). Its cut answer on any nonempty proper \(S\) is \(- 1\) if \(\{ S ,\allowbreak V \setminus S \} = \{ Z ,\allowbreak V \setminus Z \}\) and \(0\) otherwise. Form simple unweighted hypergraphs \(H _{0}\) and \(H _{1}\) from the positive and negated negative terms of \(D _{A} - D _{B}\) (the common \(V\) term cancels by parity, leaving \(T = 2 ^{\vert A \vert - 1} + 2 ^{\vert B \vert - 1} - 1\) complement edges in each), and add all internal subsets of \(A\) of size \(\ge 2\) and all internal subsets of \(B\) of size \(\ge 2\) to both. Then \(H _{0}\) and \(H _{1}\) agree on every cut except \(A\) (cost \(T - 1\) in \(H _{0}\), \(T\) in \(H _{1}\)) and \(B\) (reversed); every other cut costs at least \(T\) (a proper nonempty \(S \subset Z\) misses at most \(2 ^{\vert Z \vert - \vert S \vert - 1}\) complement edges and cuts \(( 2 ^{\vert} S \vert - 1 ) ( 2 ^{\vert Z \vert - \vert S \vert} - 1 ) \ge 2 ^{\vert Z \vert - \vert S \vert - 1}\) internal edges). Choosing \(A\) uniformly among the \(2 ^{n - 1} - 2\) ordered nonempty proper subsets of \(V \setminus \{ r _{0} \}\) and a fair bit between \(H _{0} ,\allowbreak H _{1}\), any fixed query hits \(A\) or \(B\) with probability at most \(2 / ( 2 ^{n - 1} - 2 )\), giving success probability at most \(1 / 2 + E [ q ] / ( 2 ^{n - 1} - 2 )\). For value-only recovery, take the positive and negative parts of \(D _{A}\) alone plus internal subsets of \(A\), with \(2 \le \vert A \vert \le n - 2\).
+Fix a public root \(r _{0}\) and partition \(V \setminus \{ r _{0} \} = A \cup B\) into two nonempty parts (same parity for odd \(n\)). For a proper part \(Z\), define the signed unit-weight expression \(D _{Z} = \sum _{U \subseteq Z} ( - 1 ) ^{\vert Z \vert - \vert U \vert} ( V \setminus U )\). Its cut answer on any nonempty proper \(S\) is \(- 1\) if \(\{ S ,\allowbreak V \setminus S \} = \{ Z ,\allowbreak V \setminus Z \}\) and \(0\) otherwise. Form simple unweighted hypergraphs \(H _{0}\) and \(H _{1}\) from the positive and negated negative terms of \(D _{A} - D _{B}\) (the common \(V\) term cancels by parity, leaving \(T = 2 ^{\vert A \vert - 1} + 2 ^{\vert B \vert - 1} - 1\) complement edges in each), and add all internal subsets of \(A\) of size \(\ge 2\) and all internal subsets of \(B\) of size \(\ge 2\) to both. Then \(H _{0}\) and \(H _{1}\) agree on every cut except \(A\) (cost \(T - 1\) in \(H _{0}\), \(T\) in \(H _{1}\)) and \(B\) (reversed); every other cut costs at least \(T\) (a proper nonempty \(S \subsetneq Z\) misses at most \(2 ^{\vert Z \vert - \vert S \vert - 1}\) complement edges and cuts \(( 2 ^{\lvert S \rvert} - 1 ) ( 2 ^{\lvert Z \rvert - \lvert S \rvert} - 1 ) \ge 2 ^{\lvert Z \rvert - \lvert S \rvert - 1}\) internal edges). Choosing \(A\) uniformly among the \(2 ^{n - 1} - 2\) ordered nonempty proper subsets of \(V \setminus \{ r _{0} \}\) and a fair bit between \(H _{0} ,\allowbreak H _{1}\), any fixed query hits \(A\) or \(B\) with probability at most \(2 / ( 2 ^{n - 1} - 2 )\), giving success probability at most \(1 / 2 + E [ q ] / ( 2 ^{n - 1} - 2 )\). For value-only recovery, take the positive and negative parts of \(D _{A}\) alone plus internal subsets of \(A\), with \(2 \le \vert A \vert \le n - 2\): each sign part has \(T ^{\prime} = 2 ^{\vert A \vert - 1}\) complement edges, orienting any probe away from \(r _{0}\) gives costs \(T ^{\prime} - 1\) and \(T ^{\prime}\) at \(S = A\), proper nonempty subsets of \(A\) are covered by the internal-edge bound above, and any shore not contained in \(A\) meets every complement edge (each containing \(r _{0}\)), so the optima differ. For even \(n \ge 6\), include two public roots in every complement edge; any cut separating them cuts all complement edges and distinguishes neither input, while the hit-probability bound applies to the remaining \(n - 2\) vertices, retaining \(\Omega ( 2 ^{n} )\).
 
 \end{proof}
 
@@ -216,20 +447,22 @@ Fix a public root \(r _{0}\) and partition \(V \setminus \{ r _{0} \} = A \cup B
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Independent exact audit checks ({61-audit-report58.md}, {scratch/61/}):} Exact rational LP checks (cddlib GMP, duals re-verified in Python \texttt{Fraction} arithmetic) passed on \textasciitilde19,000 base-polytope certificates, \textasciitilde19,000 SFM certificates (\(m \le 7\)), and \textasciitilde15,700 global symmetric-SFM certificates (\(n \le 7\)), across matroids, directed cuts, coverage functions, generic non-graphic submodular cone vertices, weight ratios up to \(10 ^{42}\), zero cuts, and constant functions. Negative control (deleting one query from a passing base certificate) rejected 744/998. All even and odd INDEX gadgets (including brute force over all \(2 ^{23}\) cuts at \(d = 2 ,\allowbreak n = 24\)), colorful link identities, and unrestricted-rank families (\(n = 5 \ldots 8\)) passed.
+  \textbf{Executable verification (companion repository \texttt{verify/61/}):} Exact rational LP checks (cddlib GMP, duals re-verified in Python \texttt{Fraction} arithmetic) passed on \textasciitilde19,000 base-polytope certificates, \textasciitilde19,000 SFM certificates (\(m \le 7\)), and \textasciitilde15,700 global symmetric-SFM certificates (\(n \le 7\)), across matroids, directed cuts, coverage functions, generic non-graphic submodular cone vertices, weight ratios up to \(10 ^{42}\), zero cuts, and constant functions. Negative control (deleting one query from a passing base certificate) rejected 744/998. All even and odd INDEX gadgets (including brute force over all \(2 ^{23}\) cuts at \(d = 2 ,\allowbreak n = 24\)), colorful link identities, and unrestricted-rank families (\(n = 5 \ldots 8\)) passed.
 \item
-  \textbf{Primary sources read:}
+  \textbf{Primary sources:}
 
   \begin{itemize}
   \tightlist
   \item
-    Chakrabarty, Lee, Sidford, and Wong, \href{https://arxiv.org/pdf/1610.09800}{STOC 2017, \texttt{arXiv:1610.09800}}, §1 pp.~2-3 (``For exact SFM, the smallest known non-deterministic proof {[}11, 10{]} that certifies optimality requires Theta(n\^{}2) queries, and even for the approximate case, nothing better is known (see Appendix D)'') and Appendix D (``The only certificate we know \ldots{} is to show a certain vector x lies in the base polyhedron \ldots{} The only way to do this is via Caratheodory's Theorem which requires n vertices of B\_f, each of which requires n function evaluations'').
+    Chakrabarty, Lee, Sidford, and Wong, \href{https://arxiv.org/pdf/1610.09800}{STOC 2017, \texttt{arXiv:1610.09800}}, §1 pp.~2-3 and Appendix D (quadratic-query SFM certificate via Caratheodory's theorem on greedy bases).
   \item
     Coullard (2003)~\cite{coullard}, \href{https://archive.org/download/DTIC_ADA526806/DTIC_ADA526806_djvu.txt}{DTIC ADA526806}, introduction (states the goal of a linear-time-verifiable SFM certificate and notes the paper does not succeed).
   \item
     Dobbins, \href{https://arxiv.org/pdf/1312.4411}{Inventiones Mathematicae 199 (2015), \texttt{arXiv:1312.4411}}, Theorem 1.
   \item
-    Lee, \href{https://arxiv.org/pdf/2611.03107}{\texttt{arXiv:2611.03107}} (Nov 2026), Theorem 1 and Lemma 11 (\(O ( n \log ^{2} ( 2 n ) )\) graph min-cut certificates via flows).
+    Li and Panigrahi (FOCS 2020)~\cite{li-panigrahi} and Chekuri and Quanrud (2021, \texttt{arXiv:2103.12908})~\cite{chekuri-quanrud}: isolating-cut framework generalized to symmetric submodular and bisubmodular functions.
+  \item
+    Lee, \href{https://arxiv.org/pdf/2611.03107}{\texttt{arXiv:2611.03107v2}} (Nov 2026), Theorem 1 and Lemmas 11-13 (\(O ( n \log ^{2} ( 2 n ) )\) weighted-graph min-cut certificates via simultaneous isolating certificates and maximum-cut terminal halving on fractionally split-off graphs).
   \item
     Chakrabarty and Liao,~\cite{chakrabarty-liao} \href{https://arxiv.org/pdf/2607.01216}{ESA 2026, \texttt{arXiv:2607.01216}} (even/odd parity in adaptive hypergraph learning); Kenneth-Mordoch and Krauthgamer, \href{https://arxiv.org/abs/2506.20412}{ESA 2025, \texttt{arXiv:2506.20412}} §2.5; ITCS 2025, \href{https://arxiv.org/html/2412.01143v2}{\texttt{arXiv:2412.01143}} Appendix A.1 (Zelke 2011 graph INDEX lower bound); Chakrabarty, Graur, Jiang, and Sidford~\cite{cgjs}, \href{https://arxiv.org/abs/2207.04342}{\texttt{arXiv:2207.04342}} (\(\Omega ( n \log n )\) deterministic SFM lower bound).
   \end{itemize}
