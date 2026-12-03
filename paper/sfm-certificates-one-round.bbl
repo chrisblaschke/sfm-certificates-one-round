@@ -1,0 +1,29 @@
+\begin{thebibliography}{99}
+\bibitem{clsw}
+Chakrabarty, Lee, Sidford, and Wong. \emph{STOC} (2017). \url{https://arxiv.org/abs/1610.09800}.
+
+\bibitem{coullard}
+Coullard (2003). DTIC ADA526806. \href{https://archive.org/download/DTIC_ADA526806/DTIC_ADA526806_djvu.txt}{Report text}.
+
+\bibitem{dobbins}
+M. G. Dobbins. A point in a $nd$-polytope is the barycenter of $n$ points in its $d$-faces. \emph{Inventiones Mathematicae} 199 (2015). \url{https://arxiv.org/abs/1312.4411}.
+
+\bibitem{lee}
+Lee. Finding and certifying weighted minimum cuts with cut queries. November 2026. \url{https://arxiv.org/abs/2611.03107}.
+
+\bibitem{cgjs}
+D. Chakrabarty, A. Graur, H. Jiang, and A. Sidford. Improved lower bounds for submodular function minimization. \url{https://arxiv.org/abs/2207.04342}.
+
+\bibitem{kmk}
+Y. Kenneth-Mordoch and R. Krauthgamer. Cut-query algorithms with few rounds. \emph{ESA} (2025). \url{https://arxiv.org/abs/2506.20412}.
+
+\bibitem{zelke}
+M. Zelke (2011). See also Ding et al., Space complexity of minimum cut problems in single-pass streams, \emph{ITCS} (2025), Appendix A.1. \url{https://arxiv.org/abs/2412.01143}.
+
+\bibitem{gk}
+V. Grebinski and G. Kucherov. Optimal reconstruction of graphs under the additive model. \emph{Algorithmica} (2000).
+
+\bibitem{chakrabarty-liao}
+D. Chakrabarty and H. Liao. Query complexity of hypergraph connectivity and learnability using CUT oracles. \emph{ESA} (2026). \url{https://arxiv.org/abs/2607.01216}.
+
+\end{thebibliography}

@@ -1,0 +1,22 @@
+{
+  "title": "Near-linear value-query certificates for submodular minimization and tight one-round bounds for hypergraph minimum cut",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Blaschke, Chris",
+      "affiliation": "Ax0s"
+    }
+  ],
+  "description": "<p>We prove two sets of exact results in the value-query / CUT-query model over arbitrary real-valued submodular functions and unweighted hypergraphs: For every finite real normalized submodular function <code>h</code> on <code>m &gt;= 1</code> elements and every point <code>b</code> in its base polytope <code>B(h)</code>, there exists a family of <code>O(m log(2m))</code> value queries forcing <code>b in B(h&#x27;)</code> for every consistent normalized submodular function <code>h&#x27;</code>. Consequently, <code>O((m + 1) log(2m + 2))</code> value queries certify the exact unconstrained minimum of any real-valued submodular function <code>h</code>, with a combinatorial verifier (zonotope lower bound plus one sparse <code>s-t</code> max flow on at most <code>max(1, 2m - 4)</code> edges) that requires no real-valued midpoint advice. Extending isolating-cut localization (Lee, <code>arXiv:2611.03107</code>, Lemma 11) and adding projected-maximum terminal halving yields <code>O(n log^3(2n))</code> value-query certificates for a nontrivial global minimum cut of <strong>every</strong> real-valued normalized symmetric submodular function on <code>n &gt;= 2</code> vertices, including unrestricted-rank weighted hypergraphs. This rules out any <code>n^(1 + c)</code> deterministic lower bound via certificate complexity. On <code>n</code>-vertex simple unweighted hypergraphs of fixed rank at most <code>r &gt;= 2</code>, one-round (nonadaptive) bounded-error global min-cut (returning either a shore alone or the minimum value alone, with success probability at least <code>2/3</code>) takes <code>Theta_r(n^r / log n)</code> CUT queries when <code>r</code> is even and <code>Theta_r(n^(r - 1))</code> CUT queries when <code>r</code> is odd. Unrestricted rank takes <code>Theta(2^n)</code> one-round queries. One-pass adversarial insertion-stream space is <code>Theta_r(n^r)</code> bits for fixed even <code>r &gt;= 2</code> and <code>Theta_r(n^(r - 1) log n)</code> bits for fixed odd <code>r &gt;= 3</code>.</p><p>This release contains the paper under CC BY 4.0 and the verification code under MIT.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "submodular functions",
+    "value queries",
+    "minimum cut",
+    "hypergraphs",
+    "streaming"
+  ],
+  "version": "1.0.0",
+  "notes": "TODO: Set publication_date on release; Zenodo assigns the DOI."
+}

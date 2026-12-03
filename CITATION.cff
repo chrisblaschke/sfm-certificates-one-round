@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Near-linear value-query certificates for submodular minimization and tight one-round bounds for hypergraph minimum cut"
+authors:
+  - family-names: Blaschke
+    given-names: Chris
+    affiliation: Ax0s
+# date-released: TODO (YYYY-MM-DD)
+version: "1.0.0"
+license: CC-BY-4.0
+# doi: TODO (assigned on release)
+repository-code: "https://github.com/chrisblaschke/sfm-certificates-one-round"
+url: "https://github.com/chrisblaschke/sfm-certificates-one-round"
+keywords:
+  - submodular functions
+  - value queries
+  - minimum cut
+  - hypergraphs
+  - streaming
